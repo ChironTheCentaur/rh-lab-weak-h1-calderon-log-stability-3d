@@ -243,28 +243,28 @@ private lemma hasWeakH1DtNBound_to_ext {L c_min C_max δ : ℝ} (hL : 0 < L) (hc
     MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.HasWeakH1DtNBound
       hL hc_min hγ₁_c hγ₂_c hγ₁_bd hγ₂_bd δ := by
   intro g h'
-  let u₁ := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc_min
-    (MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isoMat_cont hγ₁_c)
-    (MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isAnisoElliptic_isoMat hγ₁_bd) g
-  let u₂ := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc_min
-    (MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isoMat_cont hγ₂_c)
-    (MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isAnisoElliptic_isoMat hγ₂_bd) g
+  have hA₁ := MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isoMat_cont hγ₁_c
+  have hE₁ := MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isAnisoElliptic_isoMat hγ₁_bd
+  have hA₂ := MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isoMat_cont hγ₂_c
+  have hE₂ := MathlibExt.Analysis.Scattering.WeakH1CalderonStability3D.isAnisoElliptic_isoMat hγ₂_bd
+  let u₁ := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc_min hA₁ hE₁ g
+  let u₂ := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc_min hA₂ hE₂ g
   have hu₁ : IsWeakH1AnisoHarmonic L (isoMat3 γ₁) u₁.1 :=
     (isWeakH1AnisoHarmonic_iff hL (isoMat3 γ₁) u₁.1).mpr
       ⟨u₁.2, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift_harmonic
-        hL hc_min _ _ g⟩
+        hL hc_min hA₁ hE₁ g⟩
   have hu₂ : IsWeakH1AnisoHarmonic L (isoMat3 γ₂) u₂.1 :=
     (isWeakH1AnisoHarmonic_iff hL (isoMat3 γ₂) u₂.1).mpr
       ⟨u₂.2, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift_harmonic
-        hL hc_min _ _ g⟩
+        hL hc_min hA₂ hE₂ g⟩
   have hsub₁ : u₁.1 - g.1 ∈ H10Box3 L :=
     (mem_H10Box3_iff hL (u₁.1 - g.1)).mpr
       ⟨(u₁ - g).2, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift_sub_mem
-        hL hc_min _ _ g⟩
+        hL hc_min hA₁ hE₁ g⟩
   have hsub₂ : u₂.1 - g.1 ∈ H10Box3 L :=
     (mem_H10Box3_iff hL (u₂.1 - g.1)).mpr
       ⟨(u₂ - g).2, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift_sub_mem
-        hL hc_min _ _ g⟩
+        hL hc_min hA₂ hE₂ g⟩
   exact h g.1 h'.1 u₁.1 u₂.1 ((mem_H1Box3_iff L g.1).mpr g.2) ((mem_H1Box3_iff L h'.1).mpr h'.2)
     hu₁ hsub₁ hu₂ hsub₂
 
