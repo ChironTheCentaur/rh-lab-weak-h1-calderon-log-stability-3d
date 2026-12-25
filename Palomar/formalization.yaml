@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Unconditional Weak H^1(Q_L) 3D Calderon Explicit Log-Stability for C^2 and Rough C^(1,1) Conductivities
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of unconditional end-to-end weak H^1(Q_L) 3D Calderon explicit single-logarithmic stability O((log(1/delta))^(-2/5)) for both C^2 and genuinely rough C^(1,1) isotropic conductivities, with zero black-box assumptions, zero assumed C^2 Dirichlet lifts, and zero assumed H^alpha regularity on the Liouville potential q_gamma = Delta(sqrt(gamma))/sqrt(gamma): (1) C^2 explicit log-stability via Fourier-truncated Faddeev CGO quasimodes and H^(-1)-H^1 Liouville-Plancherel energy bounds; (2) rough C^(1,1) explicit log-stability via mollification perturbation; (3) rough C^(1,1) uniqueness corollary; and (4) an explicit non-C^2 C^(1,1) radial bump witness satisfying every hypothesis.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35R30
+  - 35J15
+sources:
+- title: Stable determination of conductivity by boundary measurements
+  authors:
+  - Giovanni Alessandrini
+  type: paper
+  location: Applicable Analysis 27 (1988), no. 1-3, 153-172; doi:10.1080/00036818808839730
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts Alessandrini''s logarithmic stability theorem for the 3D Calderon problem to a fully realizable weak H^1(Q_L) -> H^1(Q_L)* Dirichlet-to-Neumann formulation on the 3D cube with explicit single-logarithmic rate O((log(1/delta))^(-2/5)) for both C^2 and rough C^(1,1) conductivities and zero assumed C^2 Dirichlet lifts.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized the weak H^1(Q_L) DtN perturbation and complex Alessandrini quasimode identity, Fourier-truncated Faddeev CGO quasimodes, H^(-1)-H^1 Liouville-Plancherel stability, C^2 and rough C^(1,1) explicit log-stability and uniqueness theorems, and the non-C^2 radial bump witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Formulated on the 3D cube Q_L = (-L/2, L/2]^3 using the realizable weak H^1(Q_L) -> H^1(Q_L)* DtN pairing with explicit stability constants weakH1CalderonConstC2 and weakH1CalderonConstC11 and single-logarithmic exponent -2/5 (extending to rough C^(1,1) conductivities equal to a background constant gamma_0 outside closedBall 0 R_0).'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: WeakH1CalderonLogStability3DChallenge
+  statements:
+  - source: Unconditional weak H^1(Q_L) 3D Calderon explicit log-stability for C^2 conductivities
+    lean: WeakH1CalderonLogStability3DChallenge.weakH1_calderon_c2_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to WeakH1CalderonStability3D.weakH1_calderon_C2_log_stability_3D.
+  - source: Unconditional weak H^1(Q_L) 3D Calderon explicit log-stability for rough C^(1,1) conductivities
+    lean: WeakH1CalderonLogStability3DChallenge.weakH1_calderon_rough_c11_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to WeakH1CalderonStability3D.weakH1_calderon_rough_C11_log_stability_3D.
+  - source: Rough C^(1,1) 3D Calderon uniqueness corollary
+    lean: WeakH1CalderonLogStability3DChallenge.weakH1_calderon_rough_c11_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to WeakH1CalderonStability3D.weakH1_calderon_rough_C11_uniqueness_3D.
+  - source: Explicit non-C^2 C^(1,1) radial bump conductivity witness
+    lean: WeakH1CalderonLogStability3DChallenge.c11_radial_bump_non_c2_witness
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to WeakH1CalderonStability3D.c11RadialBumpCond_props_and_not_C2.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

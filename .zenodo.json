@@ -1,0 +1,18 @@
+{
+  "title": "Unconditional Weak H^1(Q_L) 3D Calderon Explicit Log-Stability for C^2 and Rough C^{1,1} Conductivities in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "logarithmic stability",
+    "inverse problems",
+    "CGO solutions"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "WeakH1CalderonLogStability3DChallenge.weakH1_calderon_c2_log_stability_3d",
+    "WeakH1CalderonLogStability3DChallenge.weakH1_calderon_rough_c11_log_stability_3d",
+    "WeakH1CalderonLogStability3DChallenge.weakH1_calderon_rough_c11_uniqueness_3d",
+    "WeakH1CalderonLogStability3DChallenge.c11_radial_bump_non_c2_witness"
+  ],
+  "definition_names": [
+    "WeakH1CalderonLogStability3DChallenge.Rd",
+    "WeakH1CalderonLogStability3DChallenge.R3",
+    "WeakH1CalderonLogStability3DChallenge.b3",
+    "WeakH1CalderonLogStability3DChallenge.AnisoMatR",
+    "WeakH1CalderonLogStability3DChallenge.isoMat3",
+    "WeakH1CalderonLogStability3DChallenge.boxCoordEquiv",
+    "WeakH1CalderonLogStability3DChallenge.boxCube",
+    "WeakH1CalderonLogStability3DChallenge.boxPoint",
+    "WeakH1CalderonLogStability3DChallenge.boxSetND",
+    "WeakH1CalderonLogStability3DChallenge.gradVec",
+    "WeakH1CalderonLogStability3DChallenge.VanishesBoxBdryR",
+    "WeakH1CalderonLogStability3DChallenge.H1Ambient",
+    "WeakH1CalderonLogStability3DChallenge.jet4",
+    "WeakH1CalderonLogStability3DChallenge.IsH1Jet",
+    "WeakH1CalderonLogStability3DChallenge.H1Box3",
+    "WeakH1CalderonLogStability3DChallenge.H10Box3",
+    "WeakH1CalderonLogStability3DChallenge.h1AnisoBilin",
+    "WeakH1CalderonLogStability3DChallenge.IsWeakH1AnisoHarmonic",
+    "WeakH1CalderonLogStability3DChallenge.HasWeakH1DtNBound",
+    "WeakH1CalderonLogStability3DChallenge.liouvillePotentialReal",
+    "WeakH1CalderonLogStability3DChallenge.weakH1CalderonConstC2",
+    "WeakH1CalderonLogStability3DChallenge.weakH1CalderonConstC11",
+    "WeakH1CalderonLogStability3DChallenge.c11RadialBumpCond"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
